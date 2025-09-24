@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Study Better Together</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 60px 50px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: var(--dark);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-preview h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            color: var(--secondary);
+        }
+
+        .dashboard-mockup {
+            background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 400px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content {
+            display: grid;
+            gap: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer-widget {
+            background: var(--gradient);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* Study Groups Section */
+        .study-groups {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .study-groups h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            color: var(--secondary);
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .group-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent);
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .group-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .members {
+            display: flex;
+            margin: 15px 0;
+        }
+
+        .member-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gradient);
+            margin-left: -10px;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .member-avatar:first-child {
+            margin-left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2em;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-mockup {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">SS</div>
+                <div class="logo-text">StudySync</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#groups">Study Groups</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary">Log In</button>
+                <button class="btn btn-primary">Sign Up Free</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Study Better, Together</h1>
+            <p>Transform your study sessions from solitary struggles into collaborative achievements. Join thousands of students who are achieving more with accountability partners, shared goals, and synchronized study timers.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1em;">Start Your Journey</button>
+                <button class="btn btn-secondary" style="padding: 15px 30px; font-size: 1.1em;">Watch Demo</button>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Sync Study Sessions</h3>
+                <p>Start Pomodoro timers that sync across your study group. Work in focused bursts together, even when you're miles apart.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Join Study Groups</h3>
+                <p>Create or join subject-specific study rooms. Share resources, ask questions, and motivate each other towards common goals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Track Your Progress</h3>
+                <p>Visual dashboards show your study patterns, goal completion, and streaks. Celebrate small wins and stay motivated.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Preview -->
+        <section id="how-it-works" class="dashboard-preview">
+            <h2>Your Personal Study Dashboard</h2>
+            <div class="dashboard-mockup">
+                <div class="sidebar">
+                    <h4>My Goals</h4>
+                    <div style="background: #e0f2fe; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <strong>Complete Stats Chapter</strong>
+                        <div style="background: #fff; height: 10px; border-radius: 5px; margin: 10px 0;">
+                            <div style="background: #4ade80; width: 65%; height: 100%; border-radius: 5px;"></div>
+                        </div>
+                        <small>65% complete</small>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <h4>Active Groups</h4>
+                        <div style="display: flex; margin: 10px 0;">
+                            <div style="width: 30px; height: 30px; background: #4361ee; border-radius: 50%; margin-right: 10px;"></div>
+                            <span>Computer Science 101</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div style="font-size: 2em; color: #4361ee;">4h 22m</div>
+                            <div>Studied Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <div style="font-size: 2em; color: #4ade80;">12</div>
+                            <div>Session Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div style="font-size: 2em; color: #f59e0b;">3</div>
+                            <div>Goals Completed</div>
+                        </div>
+                    </div>
+                    <div class="timer-widget">
+                        <h3>Group Study Session</h3>
+                        <div style="font-size: 3em; margin: 20px 0;">25:00</div>
+                        <button style="background: white; color: #4361ee; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold;">Start Timer</button>
+                        <div style="margin-top: 15px;">
+                            <small>3 friends are studying with you</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Groups Section -->
+        <section id="groups" class="study-groups">
+            <h2>Join Active Study Groups</h2>
+            <div class="groups-grid">
+                <div class="group-card">
+                    <div class="group-header">
+                        <div class="group-name">Computer Science 101</div>
+                        <div style="background: #4ade80; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8em;">Active</div>
+                    </div>
+                    <p>Working through programming assignments and theory concepts together.</p>
+                    <div class="members">
+                        <div class="member-avatar">TJ</div>
+                        <div class="member-avatar">SM</div>
+                        <div class="member-avatar">+5</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Join Group</button>
+                </div>
+                <div class="group-card">
+                    <div class="group-header">
+                        <div class="group-name">Statistics Study</div>
+                        <div style="background: #f59e0b; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8em;">Busy</div>
+                    </div>
+                    <p>Mastering probability, distributions, and statistical methods.</p>
+                    <div class="members">
+                        <div class="member-avatar">LM</div>
+                        <div class="member-avatar">PB</div>
+                        <div class="member-avatar">+3</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Join Group</button>
+                </div>
+                <div class="group-card">
+                    <div class="group-header">
+                        <div class="group-name">Late Night Study</div>
+                        <div style="background: #4ade80; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8em;">Active</div>
+                    </div>
+                    <p>For night owls who do their best work after dark.</p>
+                    <div class="members">
+                        <div class="member-avatar">AR</div>
+                        <div class="member-avatar">KN</div>
+                        <div class="member-avatar">+8</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Join Group</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">StudySync</div>
+                <p>Making productivity a team sport since 2025</p>
+                <div style="margin: 20px 0;">
+                    <button class="btn btn-primary">Get Started Today</button>
+                </div>
+                <p style="color: #666; font-size: 0.9em;">&copy; 2025 StudySync. All rights reserved. | Designed with ❤️ for students</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Simple animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to all buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Simple timer functionality for demo
+            const timerButton = document.querySelector('.timer-widget button');
+            if (timerButton) {
+                timerButton.addEventListener('click', function() {
+                    if (this.textContent === 'Start Timer') {
+                        this.textContent = 'Stop Timer';
+                        this.style.background = '#ef4444';
+                        this.style.color = 'white';
+                    } else {
+                        this.textContent = 'Start Timer';
+                        this.style.background = 'white';
+                        this.style.color = '#4361ee';
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
